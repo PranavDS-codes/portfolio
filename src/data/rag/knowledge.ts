@@ -79,7 +79,7 @@ export const knowledgeChunks: KnowledgeChunk[] = [
     id: "publication-summary",
     section: "Publications",
     title: "Publication Count and Awards",
-    snippet: "Pranav has 8 published works and 2 Best Paper awards. Conference papers (4): Comparative Study of Deep Learning for Network Intrusion Detection; Image Datasets for AI/ML in Software-Defined Networking; Categorical Boosting on Well Logs; Well Log Analysis with Apache PySpark. Journal articles (2): Hybrid Ensemble Intrusion Detection (Cluster Computing); Demystifying Intrusion Detection (Utkal University Journal). Book chapters (2): Empowering Software Security; Secure Information and Data Centres.",
+    snippet: "Pranav has 8 published works and 2 Best Paper awards: one for 'From Pixels to Insights' (OCIT 2023) and one, awarded by ONGC, for the categorical boosting well-log paper. Conference papers (4): Comparative Study of Deep Learning for Network Intrusion Detection; Image Datasets for AI/ML in Software-Defined Networking; Categorical Boosting on Well Logs; Well Log Analysis with Apache PySpark. Journal articles (2): Hybrid Ensemble Intrusion Detection (Cluster Computing); Demystifying Intrusion Detection (Utkal University Journal). Book chapters (2): Empowering Software Security; Secure Information and Data Centres.",
     href: "/#publications"
   },
   {
@@ -121,7 +121,7 @@ export const knowledgeChunks: KnowledgeChunk[] = [
     id: "publication-well-logs-catboost",
     section: "Publications",
     title: "Categorical Boosting for Well-Log Classification",
-    snippet: "Pranav co-authored 'Multi-class Imbalanced Classification on Well Logs Using Categorical Boosting Approach', published at the 14th Biennial International Conference and Exposition (SPG, 2024), applying categorical boosting to improve lithofacies prediction accuracy on skewed subsurface well-log datasets.",
+    snippet: "Pranav co-authored 'Multi-class Imbalanced Classification on Well Logs Using Categorical Boosting Approach', published at the 14th Biennial International Conference and Exposition (SPG, 2024), applying categorical boosting to improve lithofacies prediction accuracy on skewed subsurface well-log datasets. It received a Best Paper award from ONGC.",
     href: "https://spgindia.org/Kochi2023-expanded-abstracts/14th-conference-kochi23-top-79.pdf"
   },
   {

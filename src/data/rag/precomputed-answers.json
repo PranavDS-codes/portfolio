@@ -1,6 +1,6 @@
 {
   "What roles is Pranav looking for?": {
-    "answer": "Pranav Pant is open to ML, AI platform, and applied research engineering roles [1]. He is also open to remote work and relocation for these types of positions [2].",
+    "answer": "Pranav Pant is currently open to ML, AI platform, and applied research roles [1]. He is also open to remote work and relocation for these types of positions [2].",
     "citations": [
       {
         "id": "profile-bio",
@@ -18,7 +18,7 @@
     ]
   },
   "What are Pranav's hobbies?": {
-    "answer": "Pranav Pant is an active badminton player and a two-time intramural winner at Arizona State University [1]. He is also a golfer with an impressive handicap of 3 [1].",
+    "answer": "Pranav is an active badminton player and a golfer. He is a 2-time intramural badminton winner at Arizona State University (ASU) [1] and plays golf with an impressive handicap of 3 [1].",
     "citations": [
       {
         "id": "profile-hobbies",
@@ -71,15 +71,8 @@
     ]
   },
   "Why hire Pranav for AI/ML roles?": {
-    "answer": "Pranav Pant brings production-grade AI/ML engineering experience across NLP, retrieval, and agentic workflows, with a strong focus on grounded outputs, evaluation, and reliability [1]. He has built and deployed systems like the Brown Heart Assistant—a citation-grounded cardiovascular health assistant serving 1,000+ users with hybrid retrieval, multi-agent RAG, safety pre-checks, and 863 backend tests [2][3]—and Legal Sentinel, a contract analysis app with run-local retrieval to prevent cross-document leakage [4][5]. His technical stack spans RAG, Graph-RAG, LangChain/LangGraph, pgvector, FAISS, Pinecone, Neo4j, Azure OpenAI, Cohere, FastAPI, Docker, GCP, Vertex AI, and more [6][7]. He also has research credibility with 8 publications and 2 Best Paper awards [8], plus hands-on internship experience at Rocket Lawyer building NLP data-quality pipelines and fine-tuning BERT-based NER models [9]. He is open to remote work and relocation for ML, AI platform, and applied research roles [10].",
+    "answer": "Pranav Pant brings production-grade AI/ML engineering experience across multiple high-impact domains. At Joshi Health Foundation / Brown Heart, he built and runs the Brown Heart Assistant, a citation-grounded cardiovascular health assistant serving 1,000+ users with hybrid retrieval, multi-agent RAG, emergency pre-checks, citation validation, and 863 backend tests [1][2]. At Rocket Lawyer, he built an NLP data-quality pipeline processing 3,000+ Q&A pairs with PII anonymization, semantic deduplication, and LLM-as-a-judge validation, reducing data redundancy by 59.5% and improving compliance accuracy by 31% [3]. His technical depth spans RAG, Graph-RAG, multi-agent systems, LLM-as-a-judge, hybrid retrieval, pgvector, FAISS, Pinecone, Neo4j, LangChain, LangGraph, Azure OpenAI, Cohere, GCP Vertex AI, and more [4][5]. He has demonstrated measurable results through projects like Agentic Graph-RAG (improving retrieval hit rate from 82% to 92% and faithfulness from 0.708 to 0.847) [6] and LLM Council (a +0.09 average score edge over single-model baselines) [7]. With 8 published works, 2 Best Paper awards, an M.S. in Data Science from Arizona State University (4.00 GPA), and openness to remote work and relocation for ML, AI platform, and applied research roles [8][9][10], Pranav combines research rigor with production-minded engineering for reliable, grounded AI systems.",
     "citations": [
-      {
-        "id": "profile-bio",
-        "section": "About Me",
-        "title": "Pranav Pant Bio",
-        "snippet": "Pranav Pant is an AI & ML Engineer based in Arizona. He builds reliable AI systems across NLP, retrieval, and agentic workflows, with a strong focus on grounded outputs, evaluation, and production-minded engineering. He is currently open to ML, AI platform, and applied research roles.",
-        "href": "mailto:pantpranav3@gmail.com"
-      },
       {
         "id": "experience-jhf",
         "section": "Experience",
@@ -95,18 +88,11 @@
         "href": "https://bhai.thebrownheart.com/"
       },
       {
-        "id": "project-legal-sentinel",
-        "section": "Projects",
-        "title": "Legal Sentinel",
-        "snippet": "Legal Sentinel is a deployed contract analysis app that parses legal PDFs using a dual-parser with heuristic quality routing and transforms them into structured sections, clause graphs, risk-ranked reviews, and executive summaries. On a sample contract it identified 18 risk flags across 111 sections with 69 clause links via a graph-aware LLM risk analysis workflow. It features a run-local retrieval setup that prevents cross-document chat leaks and supports streamed grounded Q&A.",
-        "href": "https://bored26-legal-sentinel.hf.space/"
-      },
-      {
-        "id": "project-legal-sentinel-safety",
-        "section": "Projects",
-        "title": "Legal Sentinel: Cross-Document Leakage Prevention",
-        "snippet": "Legal Sentinel's retrieval is run-local by design: each session's index is scoped to that session's own uploaded documents only, closing off cross-document chat leakage at the architecture level rather than relying on query-time filtering to catch it after the fact. PDF extraction itself runs through a dual-parser pipeline with heuristic quality routing, picking between scanned, native-text, and mixed extraction strategies based on measured extraction quality rather than assuming one parser handles every document.",
-        "href": "/case-studies/legal-sentinel"
+        "id": "experience-rocket-lawyer",
+        "section": "Experience",
+        "title": "Rocket Lawyer Data Engineering",
+        "snippet": "Pranav was an AI/Data Engineering Intern (ML/NLP Focus) at Rocket Lawyer in San Francisco, CA (Remote). He built a modular NLP data-quality pipeline for Rocket Lawyer's 'Ask a Lawyer' dataset, processing 3,000+ Q&A pairs through PII anonymization, semantic deduplication, and LLM-based validation to feed Rocket Copilot. He fine-tuned a BERT-based NER model for PII anonymization across 600K+ tagged samples, reduced data redundancy by 59.5% with embedding-based deduplication, and improved compliance/content assessment accuracy by 31% with a two-layer LLM-as-a-judge validation framework using Google Cloud and Vertex AI.",
+        "href": "/#experience"
       },
       {
         "id": "skills-ai-systems",
@@ -123,18 +109,32 @@
         "href": "/#skills"
       },
       {
+        "id": "project-graph-rag",
+        "section": "Projects",
+        "title": "Agentic Graph-RAG: The Brain",
+        "snippet": "Pranav built 'Agentic Graph-RAG: The Brain', a self-correcting LangGraph agent that audits evidence sufficiency, expands searches to web/Wikipedia via Tavily when needed, verifies supporting snippets, and refines failed queries with HyDE query expansion before answering. An orchestrator layer sits in front of retrieval and decides per turn, using the current query and chat history, whether to answer directly, retrieve internally, search the web, look up Wikipedia, or ask a clarifying question - conversations persist across turns so this reasoning carries forward. It uses hybrid retrieval across FAISS/Pinecone dense vectors (NVIDIA NIM-embedded with a local fallback embedder), BM25, and a 311K-node / 374K-edge Neo4j knowledge graph over 39K chunks, unified with an NVIDIA NIM reranker and a local cross-encoder. New findings the agent's web/Wikipedia scouts turn up land in a human-reviewed queue before being written into the graph, rather than being auto-ingested. A naive-vs-hybrid RAG benchmark on 100 judged SQuAD-style examples - run before the self-correction loop, Neo4j migration, and NVIDIA dual-engine retrieval existed - improved retrieval hit rate from 82% to 92% and LLM-judged faithfulness from 0.708 to 0.847; the current architecture has not been benchmarked yet.",
+        "href": "https://github.com/PranavDS-codes/RAG"
+      },
+      {
+        "id": "project-llm-council-results",
+        "section": "Projects",
+        "title": "LLM Council: Measured Results",
+        "snippet": "Pranav benchmarked LLM Council against a single raw model call across 10 fixed prompts, graded blind by an independent judge on the council's own five-metric rubric. The council won more often than it lost: a +0.09 average score edge (10-point scale), 6 council wins to 1 tie to 3 baseline wins, with the largest gains in practical usefulness (+0.20) and completeness (+0.15) and a very slight clarity dip (-0.05). That edge cost roughly 8.2x the tokens of a single call and about 2.4x the latency (median 71s vs 31s) - a small, real, consistent edge bought at a real, measurable cost, not a blowout.",
+        "href": "https://llm-council-three.vercel.app/"
+      },
+      {
         "id": "publication-summary",
         "section": "Publications",
         "title": "Publication Count and Awards",
-        "snippet": "Pranav has 8 published works and 2 Best Paper awards. Conference papers (4): Comparative Study of Deep Learning for Network Intrusion Detection; Image Datasets for AI/ML in Software-Defined Networking; Categorical Boosting on Well Logs; Well Log Analysis with Apache PySpark. Journal articles (2): Hybrid Ensemble Intrusion Detection (Cluster Computing); Demystifying Intrusion Detection (Utkal University Journal). Book chapters (2): Empowering Software Security; Secure Information and Data Centres.",
+        "snippet": "Pranav has 8 published works and 2 Best Paper awards: one for 'From Pixels to Insights' (OCIT 2023) and one, awarded by ONGC, for the categorical boosting well-log paper. Conference papers (4): Comparative Study of Deep Learning for Network Intrusion Detection; Image Datasets for AI/ML in Software-Defined Networking; Categorical Boosting on Well Logs; Well Log Analysis with Apache PySpark. Journal articles (2): Hybrid Ensemble Intrusion Detection (Cluster Computing); Demystifying Intrusion Detection (Utkal University Journal). Book chapters (2): Empowering Software Security; Secure Information and Data Centres.",
         "href": "/#publications"
       },
       {
-        "id": "experience-rocket-lawyer",
-        "section": "Experience",
-        "title": "Rocket Lawyer Data Engineering",
-        "snippet": "Pranav was a Data Engineering Intern (ML/NLP Focus) at Rocket Lawyer in San Francisco, CA (Remote). He built a modular NLP data-quality pipeline for Rocket Lawyer's 'Ask a Lawyer' dataset, processing 3,000+ Q&A pairs through PII anonymization, semantic deduplication, and LLM-based validation to feed Rocket Copilot. He fine-tuned a BERT-based NER model for PII anonymization across 600K+ tagged samples, reduced data redundancy by 59.5% with embedding-based deduplication, and improved compliance/content assessment accuracy by 31% with a two-layer LLM-as-a-judge validation framework using Google Cloud and Vertex AI.",
-        "href": "/#experience"
+        "id": "profile-education",
+        "section": "Education",
+        "title": "Education",
+        "snippet": "Pranav Pant completed an M.S. in Data Science at Arizona State University (Aug 2024 - May 2026, Tempe, AZ) with a 4.00/4.00 GPA. He holds a B.Tech in Computer Science & Engineering from Kalinga Institute of Industrial Technology (Aug 2020 - Apr 2024, Odisha, India) with a 9.52/10.00 GPA.",
+        "href": "/#education"
       },
       {
         "id": "profile-relocation",
@@ -145,7 +145,7 @@
     ]
   },
   "Summarize Brown Heart Assistant.": {
-    "answer": "Pranav Pant built and runs the Brown Heart Assistant (BHAI), a citation-grounded cardiovascular health assistant for the Joshi Health Foundation / Brown Heart NGO serving over 1,000 users [1]. It answers only from approximately 6,000 curated chunks across five sources using router-orchestrated multi-agent RAG and streams cited answers [1]. The system uses hybrid retrieval with BM25 and a pgvector HNSW index on Azure PostgreSQL, fused with reciprocal rank fusion, reranked with Cohere, and powered by Azure OpenAI for streamed answers [2]. Safety features include an emergency pre-check before retrieval, 'unsupported' or 'partial' responses when evidence is weak, and a clinician note on patient-specific questions [2]. Production hardening includes 863 backend tests, GitHub Actions CI, signed sessions, rate limits, and LangSmith tracing with a background LLM judge [2].",
+    "answer": "Pranav Pant built and runs the Brown Heart Assistant (BHAI), a citation-grounded cardiovascular health assistant for an NGO serving over 1,000 users [1]. It answers only from about 6,000 curated chunks across five sources using router-orchestrated multi-agent RAG and streams cited answers [1]. The system implements hybrid retrieval with BM25 and pgvector HNSW on Azure PostgreSQL, fused with reciprocal rank fusion, reranked with Cohere, and powered by Azure OpenAI for streamed answers [2]. Safety features include an emergency pre-check before retrieval, 'unsupported' or 'partial' responses when evidence is weak, and clinician notes on patient-specific questions [2]. The platform is backed by 863 backend tests, GitHub Actions CI, signed sessions, rate limits, and LangSmith tracing with a background LLM judge [2].",
     "citations": [
       {
         "id": "experience-jhf",
@@ -164,7 +164,7 @@
     ]
   },
   "How does he approach RAG reliability?": {
-    "answer": "Pranav approaches RAG reliability by checking evidence sufficiency before answering rather than trusting fluent but unsupported outputs [1]. His Agentic Graph-RAG system (\"The Brain\") uses hybrid retrieval across BM25, dense vectors, and a Neo4j knowledge graph, audits whether evidence is sufficient, expands searches to web/Wikipedia when needed, and queues newly discovered facts for human review before they are written into the graph [2]. For the Brown Heart Assistant, he implemented hybrid retrieval with reranking, an emergency pre-check before any retrieval, returns \"unsupported\" or \"partial\" answers when evidence is weak, and validates citations as answers stream [3].",
+    "answer": "Pranav approaches RAG reliability by checking evidence before answering and refusing to answer when evidence is insufficient [1]. In Agentic Graph-RAG (The Brain), he uses hybrid retrieval across BM25, dense vectors, and a Neo4j knowledge graph, audits evidence sufficiency, expands searches to web and Wikipedia when needed, and queues new findings for human review before ingesting them into the graph [2]. For the Brown Heart Assistant, he implemented an emergency pre-check before any retrieval, returns 'unsupported' or 'partial' answers when evidence is weak, and validates citations as answers stream [3].",
     "citations": [
       {
         "id": "profile-rag-reliability",
@@ -177,7 +177,7 @@
         "id": "project-graph-rag",
         "section": "Projects",
         "title": "Agentic Graph-RAG: The Brain",
-        "snippet": "Pranav built 'Agentic Graph-RAG: The Brain', a self-correcting LangGraph agent that audits evidence sufficiency, expands searches to web/Wikipedia via Tavily when needed, verifies supporting snippets, and refines failed queries with HyDE query expansion before answering. An orchestrator layer sits in front of retrieval and decides per turn, using the current query and chat history, whether to answer directly, retrieve internally, search the web, look up Wikipedia, or ask a clarifying question - conversations persist across turns so this reasoning carries forward. It uses hybrid retrieval across FAISS/Pinecone dense vectors (NVIDIA NIM-embedded with a local fallback embedder), BM25, and a 311K-node / 374K-edge Neo4j knowledge graph over 39K chunks, unified with an NVIDIA NIM reranker and a local cross-encoder. New findings the agent's web/Wikipedia scouts turn up land in a human-reviewed queue before being written into the graph, rather than being auto-ingested. A naive-vs-hybrid RAG benchmark on 100 judged SQuAD-style examples - run before the self-correction loop, Neo4j migration, and NVIDIA dual-engine retrieval existed - improved retrieval hit rate from 82% to 92% and LLM-judged faithfulness from 0.708 to 0.847; a from-scratch benchmark against the current architecture is in progress.",
+        "snippet": "Pranav built 'Agentic Graph-RAG: The Brain', a self-correcting LangGraph agent that audits evidence sufficiency, expands searches to web/Wikipedia via Tavily when needed, verifies supporting snippets, and refines failed queries with HyDE query expansion before answering. An orchestrator layer sits in front of retrieval and decides per turn, using the current query and chat history, whether to answer directly, retrieve internally, search the web, look up Wikipedia, or ask a clarifying question - conversations persist across turns so this reasoning carries forward. It uses hybrid retrieval across FAISS/Pinecone dense vectors (NVIDIA NIM-embedded with a local fallback embedder), BM25, and a 311K-node / 374K-edge Neo4j knowledge graph over 39K chunks, unified with an NVIDIA NIM reranker and a local cross-encoder. New findings the agent's web/Wikipedia scouts turn up land in a human-reviewed queue before being written into the graph, rather than being auto-ingested. A naive-vs-hybrid RAG benchmark on 100 judged SQuAD-style examples - run before the self-correction loop, Neo4j migration, and NVIDIA dual-engine retrieval existed - improved retrieval hit rate from 82% to 92% and LLM-judged faithfulness from 0.708 to 0.847; the current architecture has not been benchmarked yet.",
         "href": "https://github.com/PranavDS-codes/RAG"
       },
       {

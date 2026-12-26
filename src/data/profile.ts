@@ -197,6 +197,8 @@ export const publications = [
     authors: "S. K. Sahu, S. K. Singh, Pranav Pant",
     venue: "14th Biennial International Conference and Exposition (SPG)",
     year: "2024",
+    featured: true,
+    note: "Best Paper Award",
     abstract: "Applied categorical boosting to multi-class imbalanced well-log classification, improving lithofacies prediction accuracy on skewed subsurface datasets.",
     doi: "https://spgindia.org/Kochi2023-expanded-abstracts/14th-conference-kochi23-top-79.pdf",
     tags: ["CatBoost", "Well Logs", "Facies Classification"],
