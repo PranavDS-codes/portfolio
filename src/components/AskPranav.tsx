@@ -15,7 +15,7 @@ interface Citation {
 type StreamEvent =
   | { type: "meta"; model: string; cacheHit?: boolean }
   | { type: "token"; text: string }
-  | { type: "done"; answer: string; citations: Citation[]; diagnostics?: { matchedChunks: number } }
+  | { type: "done"; answer: string; citations: Citation[] }
   | { type: "error"; message: string; status?: number };
 
 function friendlyModelName(model: string): string {
@@ -63,10 +63,9 @@ export function AskPranav() {
         throw new Error(`Server returned status ${res.status}`);
       }
 
-      // The server races three chat models and streams newline-delimited
-      // JSON events from whichever answers first: a "meta" event once a
-      // winner is picked, "token" events as its output streams in, then a
-      // final "done" (or "error") event with the fully resolved answer.
+      // Newline-delimited JSON events: "meta" once a model starts answering,
+      // "token" events as its output streams in, then a final "done" (or
+      // "error") event with the fully resolved answer.
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";
@@ -122,11 +121,11 @@ export function AskPranav() {
   };
 
   return (
-    <div className="mt-6 border-t border-line pt-5">
+    <div>
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-teal">Ask Pranav</p>
-          <h3 className="mt-1 text-xs text-slate-400">RAG Assistant powered by NVIDIA NIM</h3>
+          <h3 className="mt-1 text-xs text-slate-400">AI Assistant</h3>
         </div>
         <span className="flex h-2 w-2 items-center justify-center">
           <span className={`absolute inline-flex h-2 w-2 rounded-full opacity-75 ${busy ? "animate-ping bg-teal" : "bg-teal/40"}`} />
@@ -177,13 +176,13 @@ export function AskPranav() {
         </div>
       )}
 
-      {/* Loading state indicator (before a model has won the race) */}
+      {/* Loading state (before a model starts answering) */}
       {loading && (
         <div className="mt-3 rounded-xl border border-line bg-white/[0.01] p-3 text-[0.7rem] text-slate-500 flex items-center gap-2">
           <div className="h-3 w-3 animate-spin rounded-full border border-teal border-t-transparent" />
           {slow
-            ? "Still working — the models are warming up on first use, this can take up to a minute..."
-            : "Embedding query, searching facts, and racing chat models..."}
+            ? "Still working — the model is warming up, this can take up to a minute..."
+            : "Reading the portfolio..."}
         </div>
       )}
 
@@ -192,7 +191,7 @@ export function AskPranav() {
         <Reveal className="mt-3 rounded-xl border border-line bg-white/[0.025] p-3 shadow-glow backdrop-blur">
           {modelUsed && (
             <p className="mb-2 text-[0.6rem] font-semibold uppercase tracking-wider text-teal/80">
-              {cacheHit ? "⚡ Instant answer (cached)" : `🏁 Won the race: ${friendlyModelName(modelUsed)}`}
+              {cacheHit ? "⚡ Instant answer (cached)" : `Answered by ${friendlyModelName(modelUsed)}`}
             </p>
           )}
           <p className="text-[0.72rem] leading-5 text-slate-200">

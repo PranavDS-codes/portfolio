@@ -14,13 +14,13 @@ function loadPrecomputedAnswers(): Record<string, Exclude<AskResult, { error: st
 // The event shape streamed to the client as newline-delimited JSON: every
 // AskStreamEvent from rag.ts, plus a cacheHit flag on the "meta" event so the
 // UI (and LangSmith) can distinguish an instant precomputed answer from a
-// live model race without a separate response shape.
+// live answer without a separate response shape.
 export type AskStreamResponseEvent = AskStreamEvent & { cacheHit?: boolean };
 
 const askPranav = traceable(
   async function* (question: string): AsyncGenerator<AskStreamResponseEvent, void, unknown> {
     // Serve precomputed answers for the fixed suggested prompts instantly,
-    // skipping the live model race (and its cold-start latency) entirely.
+    // skipping the live model call (and its cold-start latency) entirely.
     const precomputed = loadPrecomputedAnswers()[question.trim()];
     if (precomputed) {
       yield { type: "meta", model: "cache", cacheHit: true };
@@ -99,7 +99,7 @@ export async function POST(req: Request) {
     // The client disconnecting mid-stream (nav away, head -N, etc.) doesn't
     // stop `pull` from being awaited on its own — this is the spec hook for
     // that case, and closing the iterator here is what actually cascades an
-    // abort down into the winning model's in-flight request (see raceModels
+    // abort down into the model's in-flight request (see generate
     // in rag.ts) instead of leaving it running and its LangSmith span open.
     async cancel(reason) {
       await iterator.return?.(reason);

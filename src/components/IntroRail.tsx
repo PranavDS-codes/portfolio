@@ -2,12 +2,15 @@ import Image from "next/image";
 import { profile } from "@/data/profile";
 import { externalLinkProps } from "@/lib/utils";
 import { ContactForm } from "./ContactForm";
+import { DayHeader } from "./DayHeader";
 import { FloatingNav } from "./FloatingNav";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function IntroRail() {
   return (
-    <aside className="scrollbar-clean md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-between md:overflow-hidden md:py-7 md:pr-1 lg:py-10 lg:pr-2">
+    <aside className="md:flex md:h-full md:min-h-0 md:flex-col">
+      <DayHeader className="mb-4 md:mb-0" />
+      <div className="glass scrollbar-clean p-5 md:min-h-0 md:flex-1 md:flex md:flex-col md:justify-between md:overflow-y-auto">
       <div className="md:shrink-0">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -16,7 +19,7 @@ export function IntroRail() {
             </div>
             <div>
               <p className="text-[0.65rem] font-bold uppercase tracking-[0.3em] text-teal">Portfolio</p>
-              <h1 className="mt-1 text-2xl font-black tracking-tight text-white md:text-[1.65rem] lg:text-3xl">{profile.name}</h1>
+              <h1 className="mt-1 text-2xl font-black tracking-tight text-white md:text-xl xl:text-3xl">{profile.name}</h1>
             </div>
           </div>
           <ThemeToggle />
@@ -101,6 +104,7 @@ export function IntroRail() {
             </a>
           ))}
         </div>
+      </div>
       </div>
     </aside>
   );

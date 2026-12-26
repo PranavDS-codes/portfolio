@@ -3,12 +3,12 @@ import { CaseStudyHeader, CaseStudySection, CaseStudyStats } from "@/components/
 
 export const metadata: Metadata = {
   title: "Agentic Graph-RAG: The Brain | Pranav Pant",
-  description: "How a self-correcting retrieval loop pushed hit rate from 82% to 92% and faithfulness from 0.708 to 0.847.",
+  description: "Hybrid retrieval lifted hit rate from 82% to 92%; a self-correcting loop was then built on top.",
 };
 
 export default function GraphRagCaseStudy() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12 sm:px-10 sm:py-16">
+    <main className="glass mx-3 my-4 max-w-4xl px-5 py-8 sm:px-10 sm:py-12 md:mx-auto md:my-8">
       <CaseStudyHeader
         meta="Graph-RAG · LangGraph · Self-Correction"
         title="Agentic Graph-RAG: The Brain"
@@ -92,8 +92,7 @@ export default function GraphRagCaseStudy() {
           That comparison validated the move from naive top-k retrieval to a hybrid stack — the step this
           system was originally built on top of. The self-correcting loop, the Neo4j graph, and the
           NVIDIA-embedded dual-engine retrieval described above were all added afterward, and haven&apos;t been
-          benchmarked against this same judged set yet. A from-scratch run against the current architecture is
-          in progress; until it&apos;s done, these numbers should be read as &quot;what motivated the hybrid
+          benchmarked against this same judged set yet, so read these numbers as &quot;what motivated the hybrid
           retrieval design,&quot; not as a claim about the system as it exists today.
         </p>
       </CaseStudySection>

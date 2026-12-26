@@ -27,7 +27,7 @@ export function Publications() {
             <article
               className={`group border-b py-6 transition-all duration-300 ${
                 hasMatchingSkill
-                  ? "border-teal/70 bg-teal/5 -translate-y-1 shadow-[0_4px_20px_rgba(45,212,191,0.08)] px-4 rounded-3xl"
+                  ? "border-teal/70 bg-teal/5 -translate-y-1 shadow-[0_4px_20px_rgba(143,184,255,0.08)] px-4 rounded-3xl"
                   : "border-line hover:border-teal/40"
               }`}
             >
@@ -54,12 +54,12 @@ export function Publications() {
                 </div>
 
                 <div className="flex flex-wrap gap-2.5">
-                  <button
+                  {pub.abstract && <button
                     onClick={() => setExpandedAbstract(isExpanded ? null : idx)}
                     className="rounded-full border border-line px-3 py-1.5 text-xs font-bold text-slate-300 transition hover:border-teal hover:text-white"
                   >
                     {isExpanded ? "Hide Abstract" : "View Abstract"}
-                  </button>
+                  </button>}
                   {pub.doi && (
                     <a
                       href={pub.doi}
@@ -87,7 +87,7 @@ export function Publications() {
                       key={tag}
                       className={`rounded-full px-2.5 py-0.5 text-[0.68rem] font-semibold transition-all duration-300 ${
                         isTagMatch
-                          ? "bg-teal text-ink font-bold shadow-[0_0_10px_rgba(45,212,191,0.5)]"
+                          ? "bg-teal text-ink font-bold shadow-[0_0_10px_rgba(143,184,255,0.5)]"
                           : "bg-white/[0.055] text-slate-400"
                       }`}
                     >

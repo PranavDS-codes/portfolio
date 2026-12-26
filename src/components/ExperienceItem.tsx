@@ -30,7 +30,7 @@ export function ExperienceItem({ item }: ExperienceItemProps) {
       <article
         className={`group grid gap-4 border-b py-6 transition-all duration-300 lg:grid-cols-[165px_minmax(0,1fr)] ${
           hasMatchingSkill
-            ? "border-teal/70 bg-teal/5 -translate-y-1 shadow-[0_4px_20px_rgba(45,212,191,0.08)] px-4 rounded-3xl"
+            ? "border-teal/70 bg-teal/5 -translate-y-1 shadow-[0_4px_20px_rgba(143,184,255,0.08)] px-4 rounded-3xl"
             : "border-line lg:hover:border-teal/40"
         }`}
       >
@@ -73,7 +73,7 @@ export function ExperienceItem({ item }: ExperienceItemProps) {
                   key={tag}
                   className={`rounded-full px-3 py-1 text-xs font-semibold transition-all duration-300 ${
                     isTagMatch
-                      ? "bg-teal text-ink font-bold shadow-[0_0_12px_rgba(45,212,191,0.5)]"
+                      ? "bg-teal text-ink font-bold shadow-[0_0_12px_rgba(143,184,255,0.5)]"
                       : "bg-white/[0.055] text-slate-300"
                   }`}
                 >
