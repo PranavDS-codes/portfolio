@@ -22,7 +22,7 @@ export function SkillGrid() {
                   onMouseLeave={() => setHoveredSkill(null)}
                   className={`cursor-default rounded-full border px-2.5 py-1 text-xs transition duration-200 ${
                     isHovered
-                      ? "border-teal bg-teal/10 text-teal shadow-[0_0_12px_rgba(45,212,191,0.2)]"
+                      ? "border-teal bg-teal/10 text-teal shadow-[0_0_12px_rgba(143,184,255,0.2)]"
                       : "border-line bg-white/[0.035] text-slate-300"
                   }`}
                 >

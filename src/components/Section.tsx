@@ -11,7 +11,7 @@ type SectionProps = {
 
 export function Section({ id, eyebrow, title, intro, children }: SectionProps) {
   return (
-    <section id={id} data-section className="scroll-mt-8 py-10 first:pt-0 lg:py-14">
+    <section id={id} data-section className="glass mb-4 scroll-mt-4 px-5 py-6 sm:px-6">
       <Reveal>
         <div className="mb-7 border-b border-line pb-5">
           <p className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-teal">{eyebrow}</p>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "@/styles/global.css";
+import { Scene } from "@/components/Scene";
+import { PHASE_KEY, phaseFor } from "@/lib/phase";
 
 export const metadata: Metadata = {
   title: "Pranav Pant | AI & ML Engineer",
@@ -19,26 +21,25 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-phase="night" suppressHydrationWarning>
       <head>
+        {/* Picks the look from the visitor's clock before the first paint. */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                try {
-                  var savedTheme = localStorage.getItem('theme');
-                  if (savedTheme === 'light') {
-                    document.documentElement.classList.add('light');
-                  } else {
-                    document.documentElement.classList.remove('light');
-                  }
-                } catch (e) {}
+                var phase = (${phaseFor.toString()})(new Date().getHours());
+                try { phase = sessionStorage.getItem('${PHASE_KEY}') || phase; } catch (e) {}
+                document.documentElement.dataset.phase = phase;
               })();
             `,
           }}
         />
       </head>
-      <body className="bg-ink font-sans text-slate-200 antialiased">{children}</body>
+      <body className="font-sans text-slate-200 antialiased">
+        <Scene />
+        {children}
+      </body>
     </html>
   );
 }

@@ -21,7 +21,7 @@ export function CaseStudyList() {
               href={`/case-studies/${item.slug}`}
               className={`group block border-b py-6 transition-all duration-300 ${
                 hasMatchingSkill
-                  ? "border-amber/70 bg-amber/5 -translate-y-1 shadow-[0_4px_20px_rgba(251,191,36,0.08)] px-4 rounded-3xl"
+                  ? "border-amber/70 bg-amber/5 -translate-y-1 shadow-[0_4px_20px_rgba(255,211,110,0.08)] px-4 rounded-3xl"
                   : "border-line hover:border-amber/50"
               }`}
             >

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function LlmCouncilCaseStudy() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12 sm:px-10 sm:py-16">
+    <main className="glass mx-3 my-4 max-w-4xl px-5 py-8 sm:px-10 sm:py-12 md:mx-auto md:my-8">
       <CaseStudyHeader
         meta="Agents · LLM Orchestration · Deliberation"
         title="LLM Council"

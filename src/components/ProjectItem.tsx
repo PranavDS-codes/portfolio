@@ -28,7 +28,7 @@ export function ProjectItem({ item }: ProjectItemProps) {
       <article
         className={`group border-b py-6 transition-all duration-300 ${
           hasMatchingSkill
-            ? "border-violet/70 bg-violet/5 -translate-y-1 shadow-[0_4px_20px_rgba(167,139,250,0.08)] px-4 rounded-3xl"
+            ? "border-violet/70 bg-violet/5 -translate-y-1 shadow-[0_4px_20px_rgba(208,188,255,0.08)] px-4 rounded-3xl"
             : "border-line hover:border-violet/50"
         }`}
       >
@@ -75,7 +75,7 @@ export function ProjectItem({ item }: ProjectItemProps) {
                 key={tag}
                 className={`rounded-full px-3 py-1 text-xs font-semibold transition-all duration-300 ${
                   isTagMatch
-                    ? "bg-violet text-ink font-bold shadow-[0_0_12px_rgba(167,139,250,0.5)]"
+                    ? "bg-violet text-ink font-bold shadow-[0_0_12px_rgba(208,188,255,0.5)]"
                     : "bg-violet/10 text-violet"
                 }`}
               >

@@ -5,14 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "var(--bg-primary)",
-        night: "var(--bg-primary)",
+        ink: "rgb(var(--ink-rgb) / <alpha-value>)",
+        night: "rgb(var(--ink-rgb) / <alpha-value>)",
         panel: "var(--bg-secondary)",
         line: "var(--border-line)",
         slateSoft: "var(--text-secondary)",
-        teal: "var(--color-teal)",
-        violet: "var(--color-violet)",
-        amber: "var(--color-amber)",
+        teal: "rgb(var(--color-teal) / <alpha-value>)",
+        violet: "rgb(var(--color-violet) / <alpha-value>)",
+        amber: "rgb(var(--color-amber) / <alpha-value>)",
         slate: {
           50: "var(--text-primary)",
           100: "var(--text-primary)",
@@ -29,7 +29,7 @@ const config: Config = {
         glow: "var(--shadow-glow)",
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Segoe UI", "Roboto", "sans-serif"],
       },
     },
   },

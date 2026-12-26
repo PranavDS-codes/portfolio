@@ -57,7 +57,7 @@ export const education = [
 
 export const metrics = [
   {
-    value: "5,000+",
+    value: "1,000+",
     label: "users served through Brown Heart Assistant",
     tone: "teal",
   },
@@ -68,27 +68,35 @@ export const metrics = [
   },
   {
     value: "92%",
-    label: "retrieval hit rate on my agentic Graph-RAG benchmark",
+    label: "retrieval hit rate, up from 82%, in my naive-vs-hybrid RAG benchmark",
     tone: "amber",
   },
+];
+
+export const products = [
+  { name: "BHAI", href: "https://bhai.thebrownheart.com/", logo: "/products/bhai.png" },
+  { name: "MASALA Assistant", href: "https://masala.thebrownheart.com/", logo: "/products/masala.png" },
+  { name: "Brown Heart FAQ", href: "https://faq.thebrownheart.com/", logo: "/products/faq.svg" },
+  { name: "Legal Sentinel", href: "https://bored26-legal-sentinel.hf.space/", logo: "/products/legal-sentinel.svg" },
+  { name: "LLM Council", href: "https://llm-council-three.vercel.app/", logo: "/products/llm-council.svg" },
 ];
 
 export const experience = [
   {
     company: "Joshi Health Foundation / Brown Heart",
-    role: "AI/Data Engineering Intern / Volunteer",
-    dates: "May 2026 - Present",
+    role: "AI/Data Engineer",
+    dates: "Jun 2026 - Present",
     location: "Remote",
     featured: true,
     summary:
-      "Building and deploying Brown Heart Assistant from scratch as a full-stack, citation-grounded health education platform serving 5,000+ users through a router-orchestrated multi-agent RAG architecture.",
+      "Building and running Brown Heart Assistant for an NGO: a citation-grounded cardiovascular health assistant serving 1,000+ users, plus the sites, service API and data pipeline around it.",
     bullets: [
-      "Developed FAQ and MASALA Study RAG agents with source-grounded prompts, citations, confidence gating, unsupported-answer handling, and medical-safety refusals.",
-      "Built a router-orchestrated multi-agent architecture spanning FAQ, MASALA Study, Instagram, YouTube, and movie-timestamp agents with source-aware prompts and fallback logic.",
-      "Implemented hybrid retrieval with BM25, a pgvector HNSW index on Azure PostgreSQL, NVIDIA embeddings and reranking, reciprocal rank fusion, and streamed cited responses via Azure OpenAI.",
-      "Developed MCP-style HITL tool interfaces that trigger on low-confidence medical queries, enabling doctor-specialty matching, clinician contact, or appointment-booking instead of unsupported medical guidance.",
-      "Deployed FastAPI retrieval services on Azure with Blob Storage, PostgreSQL row/chunk hydration, signed sessions, admin health checks, environment-based model config, and 420+ passing tests.",
-      "Implemented LangSmith tracing across agent runs, retrieval scores, citation generation, refusal triggers, and HITL escalations to monitor production RAG behavior.",
+      "Built the FastAPI assistant that answers only from ~6,000 curated chunks across 5 sources (FAQ, MASALA Study, Instagram, YouTube and film), with streamed, cited answers.",
+      "Designed router-orchestrated multi-agent RAG: one planner call, parallel retrieval, one global rerank and one synthesis call with a citation validator.",
+      "Implemented hybrid retrieval with BM25, a pgvector HNSW index on Azure PostgreSQL, reciprocal rank fusion and Cohere reranking with a circuit breaker and fallback.",
+      "Added safety controls: an emergency pre-check before any retrieval, 'unsupported' or 'partial' answers when evidence is weak, and a clinician note on patient-specific questions.",
+      "Shipped with 863 backend, 140 Vitest and 65 Playwright tests, GitHub Actions CI, signed sessions, rate limits and LangSmith tracing with a background LLM judge.",
+      "Built the data pipeline, a MASALA Study Assistant site, a daily-rebuilt FAQ dashboard, a WhatsApp bot (limited rollout) and Tableau analytics dashboards.",
     ],
     links: [
       {
@@ -99,12 +107,16 @@ export const experience = [
         label: "FAQ Website",
         href: "https://faq.thebrownheart.com/",
       },
+      {
+        label: "MASALA Assistant",
+        href: "https://masala.thebrownheart.com/",
+      },
     ],
-    tags: ["FastAPI", "RAG", "pgvector", "HITL", "LangSmith", "Azure PostgreSQL", "Python"],
+    tags: ["FastAPI", "RAG", "pgvector", "LangSmith", "Azure PostgreSQL", "Python"],
   },
   {
     company: "Rocket Lawyer",
-    role: "Data Engineering Intern (ML/NLP Focus)",
+    role: "AI/Data Engineering Intern (ML/NLP Focus)",
     dates: "Jun 2025 - Aug 2025",
     location: "San Francisco, CA · Remote",
     summary:
@@ -201,13 +213,11 @@ export const publications = [
     tags: ["Software-Defined Networking", "Datasets"],
   },
   {
-    title: "Beyond Traditional Security: Quantum Machine Learning Based Intrusion Detection",
-    authors: "Pranav Pant, et al.",
-    venue: "Computers & Security",
-    year: "2023",
-    note: "Submitted for publication",
-    abstract: "Explores quantum machine learning as a novel approach to strengthening intrusion detection beyond classical ML methods.",
-    tags: ["Quantum Machine Learning", "Intrusion Detection"],
+    title: "Optimizing Well Log Analysis with Big Data and Apache PySpark: A Semi Supervised Gradient Boosting Approach",
+    authors: "S. K. Sahu, A. Panigrahi, Pranav Pant, R. Mallick",
+    venue: "South Asian Geosciences Conference and Exhibition",
+    year: "2024",
+    tags: ["Apache Spark", "Well Logs", "Gradient Boosting"],
   },
 ];
 
@@ -218,7 +228,7 @@ export const projects = [
     summary:
       "A self-correcting LangGraph agent that audits evidence sufficiency, expands to web and Wikipedia when needed, verifies supporting snippets, and refines failed searches before answering.",
     bullets: [
-      "Improved retrieval hit rate from 82% to 92% and LLM-judged faithfulness from 0.708 to 0.847 on 100 judged SQuAD-style examples.",
+      "In a naive-vs-hybrid RAG benchmark on 100 judged SQuAD-style examples, hit rate rose from 82% to 92% and faithfulness from 0.708 to 0.847.",
       "Hybrid retrieval across FAISS/Pinecone dense vectors, BM25, and a 311K-node / 374K-edge Neo4j graph over 39K chunks, unified with NVIDIA and Cross-Encoder reranking.",
       "HyDE query expansion plus Tavily/Wikipedia fallback and bounded query-refinement loops to reduce unsupported or stale answers.",
     ],
@@ -238,7 +248,6 @@ export const projects = [
     ],
     links: [
       { label: "Live App", href: "https://bored26-legal-sentinel.hf.space/" },
-      { label: "GitHub", href: "https://github.com/PranavDS-codes/DSE_CAPSTONE" },
     ],
     tags: ["FastAPI", "Pydantic", "RAG", "NVIDIA", "Python"],
   },
@@ -276,19 +285,19 @@ export const projects = [
 export const skillGroups = [
   {
     title: "AI Systems",
-    skills: ["RAG", "Graph-RAG", "LLM Agents", "Multi-Agent Systems", "HITL Escalation", "LLM-as-a-judge", "Prompt Engineering", "NLP", "Transformers", "NER", "Codex", "Antigravity", "Claude Code"],
+    skills: ["RAG", "Graph-RAG", "LLM Agents", "Multi-Agent Systems", "LLM-as-a-judge", "Evaluation Harnesses", "Prompt Engineering", "NLP", "Transformers", "NER", "Codex", "Antigravity", "Claude Code"],
   },
   {
     title: "Engineering",
-    skills: ["Python", "SQL", "FastAPI", "Pydantic", "LangChain", "LangGraph", "Docker", "Linux", "Git"],
+    skills: ["Python", "SQL", "JavaScript", "FastAPI", "Pydantic", "LangChain", "LangGraph", "Apache Spark", "Docker", "Linux", "Git", "GitHub Actions"],
   },
   {
     title: "ML & Data",
-    skills: ["PyTorch", "TensorFlow", "Hybrid Retrieval", "FAISS", "Pinecone", "Neo4j", "BM25", "Cross-Encoder Reranking", "Apache Spark", "BigQuery", "Vertex AI"],
+    skills: ["PyTorch", "TensorFlow", "Hybrid Retrieval", "pgvector", "FAISS", "Pinecone", "Neo4j", "BM25", "Reciprocal Rank Fusion", "Cross-Encoder Reranking", "BigQuery", "Snowflake", "Tableau"],
   },
   {
     title: "Cloud & Deployment",
-    skills: ["GCP", "OpenAI API", "LangSmith", "Azure Blob", "Azure PostgreSQL", "Hugging Face", "Vercel", "Render"],
+    skills: ["GCP", "Vertex AI", "Azure OpenAI API", "Cohere on Azure AI Foundry", "LangSmith", "Azure Blob", "Azure PostgreSQL", "Nginx", "Hugging Face", "Vercel", "Render"],
   },
 ];
 
@@ -297,21 +306,21 @@ export const caseStudies = [
     slug: "graph-rag",
     title: "Agentic Graph-RAG: The Brain",
     meta: "Graph-RAG · LangGraph · Self-Correction",
-    summary: "How a self-correcting retrieval loop pushed hit rate from 82% to 92% and faithfulness from 0.708 to 0.847 — and what naive RAG kept getting wrong.",
+    summary: "What naive RAG kept getting wrong, the hybrid retrieval that lifted hit rate from 82% to 92%, and the self-correcting loop built on top of it.",
     tags: ["LangGraph", "Neo4j", "FAISS", "RAG"],
   },
   {
     slug: "brown-heart",
     title: "Brown Heart Assistant",
-    meta: "Medical RAG · HITL · Multi-Agent",
-    summary: "Designing a medical Q&A assistant that knows when to refuse and hand off to a human instead of guessing — serving 5,000+ users in production.",
-    tags: ["HITL", "pgvector", "LangSmith", "Azure OpenAI"],
+    meta: "Medical RAG · Safety · Multi-Agent",
+    summary: "Designing a medical Q&A assistant that says what it cannot support instead of guessing — serving 1,000+ users in production.",
+    tags: ["FastAPI", "pgvector", "LangSmith", "Azure OpenAI"],
   },
   {
     slug: "legal-sentinel",
     title: "Legal Sentinel",
     meta: "Legal AI · Clause Graphs · Document Intelligence",
-    summary: "Turning a contract into a risk-ranked clause graph — 18 flags, 111 sections, 69 links, under 60s — without ever letting documents leak across sessions.",
+    summary: "Turning a contract into a risk-ranked clause graph — 18 flags, 111 sections, 69 links — without ever letting documents leak across sessions.",
     tags: ["FastAPI", "NVIDIA", "RAG"],
   },
   {

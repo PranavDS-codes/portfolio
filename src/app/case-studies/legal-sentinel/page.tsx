@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function LegalSentinelCaseStudy() {
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12 sm:px-10 sm:py-16">
+    <main className="glass mx-3 my-4 max-w-4xl px-5 py-8 sm:px-10 sm:py-12 md:mx-auto md:my-8">
       <CaseStudyHeader
         meta="Legal AI · Clause Graphs · Document Intelligence"
         title="Legal Sentinel"
@@ -44,15 +44,13 @@ export default function LegalSentinelCaseStudy() {
           actually in the document. Each edge also gets a contextual relation label — &quot;overrides referenced
           clause,&quot; &quot;conditioned by,&quot; &quot;governed by,&quot; &quot;incorporates definition
           from&quot; — instead of a generic &quot;references,&quot; with a rule-based fallback covering cases
-          where the LLM label doesn&apos;t come back. Follow-up chat runs on a lightweight RAG layer with NVIDIA
-          embeddings and cosine-search indexing over the extracted sections and risk findings.
+          where the LLM label doesn&apos;t come back. Follow-up chat runs on a lightweight RAG layer over the extracted sections and
+          risk findings, with search embeddings computed inside the app&apos;s own container.
         </p>
         <p>
-          Every LLM stage — extraction repair, clause verification, risk analysis, and the executive report —
-          runs on a single locked model, <code className="text-xs">openai/gpt-oss-20b</code> served through
-          NVIDIA&apos;s OpenAI-compatible endpoint, rather than letting each stage pick its own. That&apos;s a
-          deliberate cost/control tradeoff: one model to tune prompts against, one place to change if the
-          provider or model needs to move.
+          The pipeline stages (clause repair, link checks, risk analysis and the final report) run on NVIDIA&apos;s
+          Nemotron 3.5 Super through its OpenAI-compatible endpoint, with Nemotron 3.5 Lightning and then Nano Omni
+          as backups, so one unavailable model doesn&apos;t stop a review.
         </p>
       </CaseStudySection>
 
@@ -83,7 +81,6 @@ export default function LegalSentinelCaseStudy() {
             { value: "18", label: "Risk flags identified" },
             { value: "111", label: "Sections structurally extracted" },
             { value: "69", label: "Clause links in the reference graph" },
-            { value: "<60s", label: "Typical end-to-end runtime, upload to full review" },
           ]}
         />
       </CaseStudySection>
@@ -91,10 +88,6 @@ export default function LegalSentinelCaseStudy() {
       <p className="pt-6 text-xs text-slate-500">
         <a href="https://bored26-legal-sentinel.hf.space/" className="text-teal hover:text-white" target="_blank" rel="noopener noreferrer">
           Live app ↗
-        </a>
-        <span className="mx-2">·</span>
-        <a href="https://github.com/PranavDS-codes/DSE_CAPSTONE" className="text-teal hover:text-white" target="_blank" rel="noopener noreferrer">
-          GitHub ↗
         </a>
       </p>
     </main>

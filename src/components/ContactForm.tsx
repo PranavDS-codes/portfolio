@@ -50,7 +50,7 @@ export function ContactForm() {
           <p className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-teal">Message</p>
           <h2 className="mt-1 text-sm font-semibold text-white">Send a quick note</h2>
         </div>
-        <span className="h-2 w-2 rounded-full bg-teal shadow-[0_0_18px_rgba(45,212,191,0.9)]" />
+        <span className="h-2 w-2 rounded-full bg-teal shadow-[0_0_18px_rgba(143,184,255,0.9)]" />
       </div>
 
       <div className="grid gap-2.5">

@@ -3,6 +3,7 @@ import { HoverSyncProvider } from "@/components/HoverSyncProvider";
 import { ExperienceItem } from "@/components/ExperienceItem";
 import { IntroRail } from "@/components/IntroRail";
 import { MetricStrip } from "@/components/MetricStrip";
+import { Products } from "@/components/Products";
 import { ProjectItem } from "@/components/ProjectItem";
 import { Reveal, Stagger } from "@/components/Motion";
 import { Section } from "@/components/Section";
@@ -17,18 +18,11 @@ export default function Home() {
     <ActiveSectionProvider>
       <HoverSyncProvider>
         <main className="relative min-h-screen overflow-hidden md:h-screen">
-          <div className="pointer-events-none fixed inset-0 -z-10">
-            <div className="absolute left-[-12rem] top-[-10rem] h-[34rem] w-[34rem] rounded-full bg-teal/10 blur-3xl" />
-            <div className="absolute right-[-10rem] top-[20%] h-[30rem] w-[30rem] rounded-full bg-violet/10 blur-3xl" />
-            <div className="absolute bottom-[-14rem] left-[35%] h-[28rem] w-[28rem] rounded-full bg-amber/10 blur-3xl" />
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(148,163,184,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.035)_1px,transparent_1px)] bg-[size:72px_72px]" />
-          </div>
-
-          <div className="mx-auto grid w-full max-w-[1500px] gap-8 px-5 py-7 sm:px-8 md:h-screen md:grid-cols-[minmax(290px,0.38fr)_minmax(0,0.62fr)] md:gap-8 md:overflow-hidden md:px-7 md:py-0 lg:grid-cols-[minmax(320px,0.38fr)_minmax(0,0.62fr)] lg:gap-12 lg:px-10 xl:gap-16">
+          <div className="grid w-full gap-4 px-3 py-4 md:h-screen md:grid-cols-[clamp(280px,27vw,390px)_minmax(0,1fr)] md:grid-rows-1 md:gap-2 md:overflow-hidden md:p-2">
             <IntroRail />
 
-            <div className="scrollbar-clean pb-12 md:h-screen md:overflow-y-auto md:py-8 md:pr-2 lg:py-10">
-              <Reveal className="mb-10 rounded-3xl border border-line bg-white/[0.035] p-5 shadow-glow backdrop-blur sm:p-6">
+            <div className="scrollbar-clean pb-12 md:h-full md:min-h-0 md:overflow-y-auto md:rounded-[1.25rem] md:pb-0">
+              <Reveal className="glass mb-4 p-5 sm:p-6">
                 <p className="text-[0.65rem] font-bold uppercase tracking-[0.28em] text-amber">Currently building</p>
                 <h2 className="mt-2 text-xl font-black tracking-tight text-white sm:text-2xl">
                   Citation-grounded AI systems that can show their work.
@@ -42,7 +36,9 @@ export default function Home() {
 
               <MetricStrip />
 
-              <div className="mb-10">
+              <Products />
+
+              <div className="glass mb-4 p-5 sm:p-6">
                 <AskPranav />
               </div>
 
@@ -76,7 +72,7 @@ export default function Home() {
                 id="publications"
                 eyebrow="Publications"
                 title="Research & Academic Contributions"
-                intro="A Best Paper award across 7 published works (plus one paper under review) in applied ML, security, and geoscience — the rest available on Google Scholar."
+                intro="8 published works and 2 Best Paper awards across applied ML, security, and geoscience — the rest available on Google Scholar."
               >
                 <Publications />
               </Section>
