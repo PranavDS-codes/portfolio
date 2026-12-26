@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@/styles/global.css";
 import { Scene } from "@/components/Scene";
 import { PHASE_KEY, phaseFor } from "@/lib/phase";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Pranav Pant | AI & ML Engineer",
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="font-sans text-slate-200 antialiased">
         <Scene />
         {children}
+        <Analytics />
       </body>
     </html>
   );
